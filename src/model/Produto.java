@@ -1,37 +1,25 @@
 package model;
 
 public class Produto {
-
-    // atributos
     private Long id;
     private String nome;
-    private double preco;
-    private int estoque;
+    private Double preco;
+    private Integer estoque;
+    private Long categoriaId; // <- NOVO campo
 
-    // contrutor vazio (necessário para frameworks como Gson)
-    public Produto() {
-    }
+    public Produto() {}
 
-    // construtor com todos os campos
-    public Produto(Long id, String nome, double preco, int estoque) {
+    public Produto(Long id, String nome, Double preco, Integer estoque, Long categoriaId) {
         this.id = id;
         this.nome = nome;
         this.preco = preco;
         this.estoque = estoque;
+        this.categoriaId = categoriaId;
     }
 
-    // construtor sem o id (para inserções, onde o id é auto-gerado)
-    public Produto(String nome, double preco, int estoque) {
-        this.nome = nome;
-        this.preco = preco;
-        this.estoque = estoque;
-    }
-
-    // getters e setters
     public Long getId() {
         return id;
     }
-
     public void setId(Long id) {
         this.id = id;
     }
@@ -39,33 +27,28 @@ public class Produto {
     public String getNome() {
         return nome;
     }
-
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-    public double getPreco() {
+    public Double getPreco() {
         return preco;
     }
-
-    public void setPreco(double preco) {
+    public void setPreco(Double preco) {
         this.preco = preco;
     }
 
-    public int getEstoque() {
+    public Integer getEstoque() {
         return estoque;
     }
-
-    public void setEstoque(int estoque) {
+    public void setEstoque(Integer estoque) {
         this.estoque = estoque;
     }
 
-    // toString para facilitar a depuração
-    @Override
-    public String toString() {
-        return "Produto [id=" + id +
-                ", nome=" + nome +
-                ", preco=" + preco +
-                ", estoque=" + estoque + "]";
+    public Long getCategoriaId() {
+        return categoriaId;
+    }
+    public void setCategoriaId(Long categoriaId) {
+        this.categoriaId = categoriaId;
     }
 }
